@@ -14,6 +14,6 @@ romantic_movie = input("What is your favorite romantic movie? ")
 best_movie = input("What is the best movie of all time? ")
 
 print("\nYour favorite horror movie is: " + horror_movie)
-print("Your favorite sci_ movie is: " + sci_fi_movie)
+print("Your favorite sci-fi movie is: " + sci_fi_movie)
 print("Your favorite romantic movie is: " + romantic_movie)
 print("The best movie of all time is: " + best_movie)
