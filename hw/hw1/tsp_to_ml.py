@@ -6,7 +6,7 @@ Section: 44
 E-mail: sizugba1@umbc.edu
 Description: The goal for this code is to convert teaspoons to milliliters.
 """
-#conversion
+#conversion input
 user_teaspoon = float(input("Enter the amount in teaspoons: "))
 
-print("The amount in milliliters is:", user_teaspoon * 4.929)
+print("The number of milliliters is", user_teaspoon * 4.929)

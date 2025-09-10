@@ -14,4 +14,4 @@ input_adjective = input("Give me an adjective: ")
 input_verb = input("Give me a verb: ")
 input_noun2 = input("Give me another subject or a noun: ")
 
-print("Hello", input_name + ", we are going to have an amazing semester learning", input_noun + ", it's going to be", input_adjective , "so don't worry if you need to", input_verb , "from a", input_noun2)
+print("Hello", input_name + ", we are going to have an amazing semester learning", input_noun + ", it's going to be", input_adjective , "so don't worry if you need to", input_verb , "from a", input_noun2 + ".")

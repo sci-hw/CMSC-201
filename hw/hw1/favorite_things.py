@@ -8,6 +8,6 @@ Description: The goal for this code is to output my favorite food, movie, and mu
 """
 
 #favorite things
-print("My favorite food is Sushi.")
+print("My favorite food is shrimp.")
 print("My favorite movie is The Revenant.")
-print("My favorite music genre is hip-hop.")
+print("My favorite music is hip-hop.")

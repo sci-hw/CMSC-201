@@ -22,4 +22,5 @@ orbital_t = (circumference / orbital_speed) / 60
 #number of orbits calculation and orbital time
 orbits = ((t * 60) * (orbital_speed)) / (circumference)
 
-print("\n\nYour orbital speed is", orbital_speed, "m/s\nThe circumference of your orbit is", circumference, "m\nEach orbit takes", orbital_t, "s\nThe amount of orbits is", orbits)
+print("\nThe orbital speed is", orbital_speed, "m/s and the circumference of the orbit is", circumference, "m.")
+print("Each orbit takes", orbital_t, "minutes and the number of orbits is", str(orbits) + ".")

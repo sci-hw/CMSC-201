@@ -17,6 +17,6 @@ r_exponent = int(input("From the scientific notation, what is the exponent of th
 mass = m_coefficient * 10 ** (m_exponent)
 r = r_coefficient * 10 ** (r_exponent)
 
-escape_velocity = ((2 * (6.67 * 10 ** (-11)) * mass )/r) ** 0.5
+escape_velocity = round((((2 * (6.67 * 10 ** (-11)) * mass )/r) ** 0.5), 3)
 
-print("The escape velocity from", initial_body, "is", escape_velocity, "m/s")
+print("The escape velocity required for", initial_body, "is", escape_velocity, "m/s")
