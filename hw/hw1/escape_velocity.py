@@ -1,6 +1,6 @@
 """
 File: escape_velocity.py
-Author: Somtochi Izugbara 
+Author: Somtochi Izugbara
 Date: 9/10/2025
 Section: 44
 E-mail: sizugba1@umbc.edu
