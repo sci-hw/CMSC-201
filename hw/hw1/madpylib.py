@@ -1,7 +1,7 @@
 """
 File: madpylib.py
 Author: Somtochi Izugbara 
-Date: 9/09/2025
+Date: 9/10/2025
 Section: 44
 E-mail: sizugba1@umbc.edu
 Description: The goal for this code is to take many different user inputs and make a mad-lib.

@@ -1,7 +1,7 @@
 """
 File: escape_velocity.py
 Author: Somtochi Izugbara 
-Date: 9/09/2025
+Date: 9/10/2025
 Section: 44
 E-mail: sizugba1@umbc.edu
 Description: The goal for this code is to calculate the velocity required to escape the gravitational pull of an object, starting at a specific radius.
