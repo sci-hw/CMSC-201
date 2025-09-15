@@ -1,6 +1,6 @@
 """
 File: number_of_orbits.py
-Author: Somtochi Izugbara 
+Author: Somtochi Izugbara
 Date: 9/10/2025
 Section: 44
 E-mail: sizugba1@umbc.edu
@@ -8,8 +8,8 @@ Description: The goal for this code is to calculate the number of orbits an obje
 """
 #constants
 mu = (6.6743 * 5.97219) * pow(10, 13)
-pi = 3.1415927                       
-r_earth = 6371000  
+pi = 3.1415927
+r_earth = 6371000
 
 #inputs and initial calculations
 r = (r_earth + int(input("Enter the altitude of the object in kilometers: ")) * 1000)
