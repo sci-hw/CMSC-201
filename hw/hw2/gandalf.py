@@ -7,59 +7,61 @@ E-mail: sizugba1@umbc.edu
 Description: Determine the  user's Lord of the Rings character based of their input answers to questions.
 """
 
-#initial question
-race = input("Which race are you? (human/dwarf/elf/maiar/hobbit) ")
+if __name__ == "__main__":
 
-#human question branch
-if race == "human":
-    king_of_gondor = input("Are you the true and rightful King of Gondor? ")
-     
-    if king_of_gondor == "yes":
-        print("You are Aragorn son of Arathorn")
-    elif king_of_gondor == "no":
-        take_ring = input("Did you try to take the ring from Frodo? ")
+    #initial question
+    race = input("Which race are you? (human/dwarf/elf/maiar/hobbit) ")
 
-        if take_ring == "yes":
-            print("You are Boromir, poor guy...")
-        elif take_ring == "no":
-            print("You are Theoden, propably")
+    #human question branch
+    if race == "human":
+        king_of_gondor = input("Are you the true and rightful King of Gondor? ")
+        
+        if king_of_gondor == "yes":
+            print("You are Aragorn son of Arathorn")
+        elif king_of_gondor == "no":
+            take_ring = input("Did you try to take the ring from Frodo? ")
 
-#dwarf question branch
-elif race == "dwarf":
-    print("You are Gimli son of Gloin")
+            if take_ring == "yes":
+                print("You are Boromir, poor guy...")
+            elif take_ring == "no":
+                print("You are Theoden, propably")
 
-#elf question branch
-elif race == "elf":
-    matrix = input("Were you in the matrix? ")\
-    
-    if matrix == "yes":
-        print("You are Agent Smith, I mean... Elrond")
-    elif matrix == "no":
-        print("You are Legolas")
+    #dwarf question branch
+    elif race == "dwarf":
+        print("You are Gimli son of Gloin")
 
-#mai question branch
-elif race == "maiar":
-        good_evil = input("Do you end up being good or evil? ")
+    #elf question branch
+    elif race == "elf":
+        matrix = input("Were you in the matrix? ")\
+        
+        if matrix == "yes":
+            print("You are Agent Smith, I mean... Elrond")
+        elif matrix == "no":
+            print("You are Legolas")
 
-        if good_evil == "good":
-            print("You are Gandalf")
-        elif good_evil == "evil":
-            forge_one_ring = input("Did you forge the one ring? ")
+    #mai question branch
+    elif race == "maiar":
+            good_evil = input("Do you end up being good or evil? ")
 
-            if forge_one_ring == "yes":
-                print("You are Sauron")
-            elif forge_one_ring == "no":
-                print("You are Saruman")
+            if good_evil == "good":
+                print("You are Gandalf")
+            elif good_evil == "evil":
+                forge_one_ring = input("Did you forge the one ring? ")
 
-#hobbit question branch
-elif race == "hobbit":
-    carry_one_ring = input("Do you carry the One Ring? ")
+                if forge_one_ring == "yes":
+                    print("You are Sauron")
+                elif forge_one_ring == "no":
+                    print("You are Saruman")
 
-    if carry_one_ring == "yes":
-        print("You are Frodo Baggins")
-    elif carry_one_ring == "no":
-        print("You are either Merry or Pippin.")
+    #hobbit question branch
+    elif race == "hobbit":
+        carry_one_ring = input("Do you carry the One Ring? ")
 
-#unrecognized input    
-else:
-    print("You are an Orc, sorry about that.")
+        if carry_one_ring == "yes":
+            print("You are Frodo Baggins")
+        elif carry_one_ring == "no":
+            print("You are either Merry or Pippin.")
+
+    #unrecognized input    
+    else:
+        print("You are an Orc, sorry about that.")

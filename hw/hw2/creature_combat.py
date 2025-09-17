@@ -7,9 +7,6 @@ E-mail: sizugba1@umbc.edu
 Description: Have two creatures fight each other until one of them wins.
 """
 
-# threshold for toughness
-MINIMUM_TOUGHNESS = 1
-
 if __name__ == "__main__":
 
     # first creature's stats
@@ -27,12 +24,12 @@ if __name__ == "__main__":
     print(f"The second creature now has ({creature2_power}, {creature2_toughness - creature1_power})")
 
     # logic to print the outcome based on new toughness
-    if (creature1_toughness - creature2_power) < MINIMUM_TOUGHNESS and (creature2_toughness - creature1_power) < MINIMUM_TOUGHNESS:
+    if (creature1_toughness - creature2_power) < 1 and (creature2_toughness - creature1_power) < 1:
         print("Both creatures die in mutual combat.")
-    elif (creature1_toughness - creature2_power) >= MINIMUM_TOUGHNESS and (creature2_toughness - creature1_power) < MINIMUM_TOUGHNESS:
+    elif (creature1_toughness - creature2_power) >= 1 and (creature2_toughness - creature1_power) < 1:
         print(f"{creature2_name} has died, {creature1_name} wins")
-    elif (creature1_toughness - creature2_power) < MINIMUM_TOUGHNESS and (creature2_toughness - creature1_power) >= MINIMUM_TOUGHNESS:
+    elif (creature1_toughness - creature2_power) < 1 and (creature2_toughness - creature1_power) >= 1:
         print(f"{creature1_name} has died, {creature2_name} wins")
-    elif (creature1_toughness - creature2_power) >= MINIMUM_TOUGHNESS and (creature2_toughness - creature1_power) >= MINIMUM_TOUGHNESS:
+    elif (creature1_toughness - creature2_power) >= 1 and (creature2_toughness - creature1_power) >= 1:
         print("Both creatures live to fight another day.")
 
