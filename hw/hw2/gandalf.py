@@ -6,6 +6,7 @@ Section: 44
 E-mail: sizugba1@umbc.edu
 Description: Determine the  user's Lord of the Rings character based of their input answers to questions.
 """
+
 #initial question
 race = input("Which race are you? (human/dwarf/elf/maiar/hobbit) ")
 

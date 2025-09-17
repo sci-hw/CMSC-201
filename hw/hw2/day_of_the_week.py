@@ -7,31 +7,38 @@ E-mail: sizugba1@umbc.edu
 Description:
 """
 
+#get the day of the month from the user
 september_day = int(input("What day of September 2023 is it? "))
 
-
-if september_day % 7 == 1:
-    day = "Friday"
-elif september_day % 7 == 2:
-    day = "Saturday"
-elif september_day % 7 == 3:
-    day = "Sunday"
-elif september_day % 7 == 4:
-    day = "Monday"
-elif september_day % 7 == 5:
-    day = "Tuesday"
-elif september_day % 7 == 6:
-    day = "Wednesday"
-elif september_day % 7 == 0:
-    day = "Thursday"
-
-if september_day % 21 == 1 or september_day % 21 == 0:
-    suffix = "st"
-elif september_day % 22 == 2 or september_day % 22 == 0:
-    suffix = "nd"
-elif september_day % 23 == 3 or september_day % 23 == 0:
-    suffix = "rd"
+#figure out the day of the week
+if september_day < 1 or september_day > 30:
+    print(f"That day {september_day} is out of range, you must enter a number between 1 and 30")
 else:
-    suffix = "th"
+    if september_day % 7 == 1:
+        day = "Friday"
+    elif september_day % 7 == 2:
+        day = "Saturday"
+    elif september_day % 7 == 3:
+        day = "Sunday"
+    elif september_day % 7 == 4:
+        day = "Monday"
+    elif september_day % 7 == 5:
+        day = "Tuesday"
+    elif september_day % 7 == 6:
+        day = "Wednesday"
+    elif september_day % 7 == 0:
+        day = "Thursday"
 
-print(f"September {september_day}{suffix}, 2023 is a {day}.")
+
+    #figure out the suffix
+    if september_day % 10 == 1 and september_day != 11:
+        suffix = "st"
+    elif september_day % 10 == 2 and september_day != 12:
+        suffix = "nd"
+    elif september_day % 10 == 3 and september_day != 13:
+        suffix = "rd"
+    else:
+        suffix = "th"
+
+    #print the result
+    print(f"September {september_day}{suffix}, 2023 is a {day}.")
