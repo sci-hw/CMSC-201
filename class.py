@@ -1,5 +1,7 @@
-lst = []
+lst = [1, 2, 3, 4, 5]
 
-for num in range(5, 11):
-    lst.append(num)
-print(lst)
+print(len(lst))
+range(len(lst))
+
+for num in lst:
+    print(num)
