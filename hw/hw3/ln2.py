@@ -22,5 +22,3 @@ if __name__ == "__main__":
 
     #final sum of approximated ln2
     print(f"The approximation of ln(2) for {n} terms is {ln2}")
-
-
