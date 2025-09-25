@@ -1,10 +1,13 @@
+authors = "Audre Lorde,Gabriela Mistral,Jean Toomer,An Qi,Walt Whitman,Shel Silverstein,Carmen Boullosa,Kamala Suraiyya,Langston Hughes,Adrienne Rich,Nikki Giovanni"
 
-point = 0
-choice = input("What type of soup: ")
-while "soup" not in choice:
-  point += 1
-  choice = input(f"What type of soup?{ "!" * (point)} ")
+author_names = authors.split(",")
+
+author_last_names = []
+
+#print(author_names)
 
 
-
-
+for name in author_names:
+    author_last_names.append(name.split()[-1])
+    
+print(author_last_names)
