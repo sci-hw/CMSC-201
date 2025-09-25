@@ -4,7 +4,7 @@ Author: Somtochi Izugbara
 Date: 9/23/2025
 Section: 44
 E-mail: sizugba1@umbc.edu
-Description: 
+Description: Take a height and width dimension and turn it into a rectangle
 """
 
 if __name__ == "__main__":
