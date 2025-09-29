@@ -4,7 +4,7 @@ Author: Somtochi Izugbara
 Date: 9/23/2025
 Section: 44
 E-mail: sizugba1@umbc.edu
-Description: Check if the characters of a string, separated by a chosen distancer, are the same.
+Description: Check if the characters of a string, separated by a chosen distance k, are the same.
 """
 
 if __name__ == "__main__":
