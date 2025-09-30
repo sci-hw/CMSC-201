@@ -10,4 +10,4 @@ author_last_names = []
 for name in author_names:
     author_last_names.append(name.split()[-1])
     
-print(author_last_names)
+print(", ". join(author_last_names))
