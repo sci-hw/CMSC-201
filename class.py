@@ -1,13 +1,13 @@
-authors = "Audre Lorde,Gabriela Mistral,Jean Toomer,An Qi,Walt Whitman,Shel Silverstein,Carmen Boullosa,Kamala Suraiyya,Langston Hughes,Adrienne Rich,Nikki Giovanni"
+L = [1, 5, 2, 8, 7, 20]
 
-author_names = authors.split(",")
+def add_evens(L):
+    sum = 0
 
-author_last_names = []
+    for num in L:
+        if num % 2 == 0:
 
-#print(author_names)
+            sum += num
 
+    return sum
 
-for name in author_names:
-    author_last_names.append(name.split()[-1])
-    
-print(", ". join(author_last_names))
+print(add_evens(L))
