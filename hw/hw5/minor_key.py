@@ -6,3 +6,5 @@ Section: 44
 E-mail: sizugba1@umbc.edu
 Description: 
 """
+
+if __name__ == "__main__":
