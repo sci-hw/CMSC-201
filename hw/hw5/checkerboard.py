@@ -9,6 +9,7 @@ Description: Make a checkerboard based of an inputted size, and two different sy
 
 def checkerboard(size, symbol_1, symbol_2):
     pattern = ''
+    # adds letters in a patter depending interation of size into varibale pattern
     for column in range(size):
         for row in range(size):
             if row % 2 == 0:
@@ -29,9 +30,10 @@ def checkerboard(size, symbol_1, symbol_2):
         
 
 if __name__ == "__main__":
-
+    # user input
     size = int(input('What size do you want? '))
     symbols = input('What symbols do you want? ')
+    # assigns which symbol is which for user input
     symbol_1 = symbols[0]
     symbol_2 = symbols[-1]
 
