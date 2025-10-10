@@ -19,7 +19,7 @@ def quasi_palindrome(word, errors):
         reversed.append(word[i])
 
     # compares the initial and reversed lists half way through and adds the amount of errors
-    # i got half way or else they'll check this they already have checked
+    # i got half way or else they'll check letters they already have checked
     error_check = 0
     for i in range(len(initial) // 2):
         if initial[i] != reversed[i]:
@@ -35,6 +35,10 @@ def quasi_palindrome(word, errors):
 if __name__ == "__main__":
     # user input of parameters
     word = input('What word do you want to check? ')
-    errors = int(input('How many errors do you want to allow? '))
-    # calls function
-    quasi_palindrome(word, errors)
+
+    # stops if user input is quit
+    while word != 'quit':
+        errors = int(input('How many errors do you want to allow? '))
+        # calls function
+        quasi_palindrome(word, errors)
+   

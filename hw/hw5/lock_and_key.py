@@ -8,11 +8,13 @@ Description: Check if a key's cut and lock's pinning with a minimum threshold fo
 """
 
 def lock_and_key(key_cuts, lock_pinning, minimum):
+    # chechs if both lists are the same lenght
     if len(key_cuts) != len(lock_pinning):
         return False
     
     else:
         for i in range(len(key_cuts)):
+            # compare each value in each list to see if they meet conditions
             c = key_cuts[i]
             p = lock_pinning[i]
 
@@ -25,6 +27,7 @@ def lock_and_key(key_cuts, lock_pinning, minimum):
     
 
 if __name__ == "__main__":
+    # example outputs
     if lock_and_key([2.1, 3.5, 2.7], [4.1, 2.5, 3.2], 0.25):
         print('Unlocked')
     else:
