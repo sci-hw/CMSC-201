@@ -18,14 +18,13 @@ def lock_and_key(key_cuts, lock_pinning, minimum):
             c = key_cuts[i]
             p = lock_pinning[i]
 
-            total = c+p
+            total = p+c
 
             if (total <= 6 - minimum) or (total >= 6 + minimum):
                 return False
     return True
 
     
-
 if __name__ == "__main__":
     # example outputs
     if lock_and_key([2.1, 3.5, 2.7], [4.1, 2.5, 3.2], 0.25):
