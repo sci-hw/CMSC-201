@@ -28,6 +28,7 @@ def assign_size(size_and_seed):
     return length
 
 # assigns the seed from the user input
+
 def assign_seed(size_and_seed):
     # assigns the seed from user input
     parts = size_and_seed.split()
@@ -145,7 +146,6 @@ def play_game(game_map):
         while checks and not game_over:
             # the position on the board the player is at
             instruction = game_map[position]
-
             # uses math_inst funtion to adjust score
             if 'add' in instruction or 'sub' in instruction or 'mul' in instruction:
                 score = math_inst(instruction, score)
@@ -170,7 +170,6 @@ def play_game(game_map):
                 game_over = True
                 print(f'Pos: {position} Score: {score}, instruction {instruction} Rolled: {roll}')
                 print(f'Final Pos: {position} Final Score: {score}, Instruction hlt')
-
 
 if __name__ == "__main__":
 
