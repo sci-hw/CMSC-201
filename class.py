@@ -1,8 +1,5 @@
-
-            
-
-if __name__ == '__main__':
-
-    birthday_dict = {'somto': 'feb20', 'soma': 'feb20', 'sinachi': 'may19', 'juice': 'may19', 'kyle':'feb20'}
-
-    print(birthday_mathcer(birthday_dict))
+text = "apple banana apple pear banana apple"
+word_count = {}
+for word in text.split():
+    word_count[word] = word_count.get(word, 0) + 1
+print(word_count)
