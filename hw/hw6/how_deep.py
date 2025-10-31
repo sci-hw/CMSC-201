@@ -4,7 +4,7 @@ Author: Somtochi Izugbara
 Date: 10/30/2025
 Section: 44
 E-mail: sizugba1@umbc.edu
-Description: 
+Description: Calculate the depth of these lists
 """
 import random
 
