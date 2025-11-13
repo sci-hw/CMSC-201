@@ -26,16 +26,18 @@ def empty_board(length, width):
     
 def tactego(pieces_file, length, width):
     selecting_file(pieces_file)
-
     pieces = []
     with open(pieces_file, "r") as file:
         for line in file:
             pieces.append(line.split())
     random.shuffle(pieces)
+    print(pieces)
 
     board = empty_board(length, width)
-    for space in board:
-        print(" ".join(space))
+    for space in range(len(board)):
+        if space % length != 0:
+            board[space] = pieces[space]
+            
 
 if __name__ == '__main__':
     random.seed(input('What is seed? '))
