@@ -1,17 +1,15 @@
-"""
-"r" → read only
+def sum_ascending(L):
 
-"w" → write (overwrites or creates a file)
+    m = []
+    m_sum = 0
+    for lst in L:
+        tm = 0
+        for num in lst:
+            tm += num
+        if tm  > m_sum:
+            m = lst
+            m_sum = tm
+    return m
+L = [[1, 2, 3, 4000], [10, 50, 100, 1000, 2], [], [3]]
 
-"a" → append (adds to the end of the file)
-"""
-
-my_file = open("test.txt", "w")
-my_file.write("Hello world!")
-my_file.close()
-
-my_file = open("test.txt", "r")
-
-my_file = open("test.txt", "w")
-my_file.write("Goodbye!")
-my_file.close()
+print(sum_ascending(L))
