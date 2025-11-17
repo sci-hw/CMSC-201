@@ -22,27 +22,44 @@ def empty_board(length, width):
         for col in range(width):
             current_row.append(" ")
         board.append(current_row)
-    print(board)
     return board
 
-def populatete_board(pieces, board):
-    for i in range(len(board)):
-        for j in range:
-            pass
+def populatete_board(red, blue, board):
+    index = 0
+    for row in range(len(board)):
+        for col in range(len(board[row])):
+            if index < len(red):
+                board[row][col] = f"R{red[index]}    "
+                index += 1
+            else:
+                return 
             
-    
 def tactego(pieces_file, length, width):
     selecting_file(pieces_file)
-    pieces = []
+    r_pieces = []
+    b_pieces = []
     with open(pieces_file, "r") as file:
         for line in file:
             parts = line.split()
             power = parts[0]
             amount = parts[1]
             for a in range(int(amount)):
-                pieces.append(power)
-    random.shuffle(pieces)
-    print(pieces)
+                r_pieces.append(power)
+                b_pieces.append(power)
+
+    random.shuffle(r_pieces)
+    random.shuffle(b_pieces)
+
+    top_board = " "
+    for num in range(width):
+        top_board += f"     {num}"
+    print(top_board)
+
+    board = empty_board(length, width)
+    populatete_board(r_pieces, r_pieces, board)
+
+    for row in range(len(board)):
+        print(f"    {row} {"".join(board[row])}")
             
 if __name__ == '__main__':
     random.seed(input('What is seed? '))
