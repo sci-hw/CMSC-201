@@ -45,6 +45,10 @@ def top_board(width):
         top += f"     {num}"
     print(top)
 
+def valid_move(piece_row, piece_col, dest_row, dest_col):
+    if abs(dest_row - piece_row) <= 1 and abs(dest_col - piece_col) <= 1:
+        return True
+
 def tactego(pieces_file, length, width):
     selecting_file(pieces_file)
     pieces = []
@@ -63,32 +67,53 @@ def tactego(pieces_file, length, width):
 
     random.shuffle(r_pieces)
     random.shuffle(b_pieces)
-    
-
 
     board = empty_board(length, width)
     populatete_board(r_pieces, b_pieces, board)
-    game = True
+    
+    game_over = False
+    current_player = "R"
 
-    while game:
+    while not game_over:
         top_board(width)
         for row in range(len(board)):
             print(f"    {row} " + '    '.join(board[row]))
 
         piece_p = input("Select Piece to Move by Position >> ")
         piece_coord = piece_p.split()
+
         piece_row = int(piece_coord[0])
         piece_col = int(piece_coord[1])
         piece = board[piece_row][piece_col]
         print(piece)
+
         board[piece_row][piece_col] = "  "
 
-        piece_move = input("Select Position to move Piece >> ")
-        move_coord = piece_move.split()
-        move_row = int(move_coord[0])
-        move_col = int(move_coord[1])     
-        board[move_row][move_col] = piece
-        
+        legal_move = False
+
+        while not legal_move:
+            piece_move = input("Select Position to move Piece >> ")
+            move_coord = piece_move.split()
+            move_row = int(move_coord[0])
+            move_col = int(move_coord[1])
+
+            if valid_move(piece_row, piece_col, move_row, move_col):
+                legal_move = True
+            else:
+                print("Invalid move, try again: must be one space away.")
+
+        target = board[move_row][move_col]
+
+        if target == "  ":
+            board[move_row][move_col] = piece
+        else:
+            piece_atk = int(piece[1:])
+            print(piece_atk)
+            piece_def = int(target[1:])
+            print(piece_def)
+
+            if piece_atk >= piece_def:
+                board[move_row][move_col] = piece
             
 if __name__ == '__main__':
     random.seed(input('What is seed? '))
