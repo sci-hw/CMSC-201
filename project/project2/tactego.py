@@ -56,10 +56,8 @@ def tactego(pieces_file, length, width):
     b_pieces = list(pieces)
 
     random.shuffle(r_pieces)
-    print(r_pieces)
     random.shuffle(b_pieces)
-    print(b_pieces)
-
+    
     top_board = " "
     for num in range(width):
         top_board += f"     {num}"
