@@ -31,11 +31,17 @@ def populatete_board(red, blue, board):
             if index < len(red):
                 board[row][col] = f"R{red[index]}    "
                 index += 1
-            else:
-                return 
+    # reset the index            
+    index = 0
+    for row in range(len(board) - 1, -1, -1):
+        for col in range(len(board[0])):
+            if index < len(blue):
+                board[row][col] = f"B{blue[index]}    "
+                index += 1
             
 def tactego(pieces_file, length, width):
     selecting_file(pieces_file)
+    pieces = []
     r_pieces = []
     b_pieces = []
     with open(pieces_file, "r") as file:
@@ -44,11 +50,15 @@ def tactego(pieces_file, length, width):
             power = parts[0]
             amount = parts[1]
             for a in range(int(amount)):
-                r_pieces.append(power)
-                b_pieces.append(power)
+                pieces.append(power)
+
+    r_pieces = list(pieces)
+    b_pieces = list(pieces)
 
     random.shuffle(r_pieces)
+    print(r_pieces)
     random.shuffle(b_pieces)
+    print(b_pieces)
 
     top_board = " "
     for num in range(width):
@@ -56,7 +66,7 @@ def tactego(pieces_file, length, width):
     print(top_board)
 
     board = empty_board(length, width)
-    populatete_board(r_pieces, r_pieces, board)
+    populatete_board(r_pieces, b_pieces, board)
 
     for row in range(len(board)):
         print(f"    {row} {"".join(board[row])}")
