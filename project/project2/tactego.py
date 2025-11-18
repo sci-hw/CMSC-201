@@ -29,16 +29,22 @@ def populatete_board(red, blue, board):
     for row in range(len(board)):
         for col in range(len(board[row])):
             if index < len(red):
-                board[row][col] = f"R{red[index]}    "
+                board[row][col] = f"R{red[index]}"
                 index += 1
     # reset the index            
     index = 0
     for row in range(len(board) - 1, -1, -1):
         for col in range(len(board[0])):
             if index < len(blue):
-                board[row][col] = f"B{blue[index]}    "
+                board[row][col] = f"B{blue[index]}"
                 index += 1
-            
+
+def top_board(width):
+    top = " "
+    for num in range(width):
+        top += f"     {num}"
+    print(top)
+
 def tactego(pieces_file, length, width):
     selecting_file(pieces_file)
     pieces = []
@@ -58,16 +64,31 @@ def tactego(pieces_file, length, width):
     random.shuffle(r_pieces)
     random.shuffle(b_pieces)
     
-    top_board = " "
-    for num in range(width):
-        top_board += f"     {num}"
-    print(top_board)
+
 
     board = empty_board(length, width)
     populatete_board(r_pieces, b_pieces, board)
+    game = True
 
-    for row in range(len(board)):
-        print(f"    {row} {"".join(board[row])}")
+    while game:
+        top_board(width)
+        for row in range(len(board)):
+            print(f"    {row} " + '    '.join(board[row]))
+
+        piece_p = input("Select Piece to Move by Position >> ")
+        piece_coord = piece_p.split()
+        piece_row = int(piece_coord[0])
+        piece_col = int(piece_coord[1])
+        piece = board[piece_row][piece_col]
+        print(piece)
+        board[piece_row][piece_col] = "  "
+
+        piece_move = input("Select Position to move Piece >> ")
+        move_coord = piece_move.split()
+        move_row = int(move_coord[0])
+        move_col = int(move_coord[1])     
+        board[move_row][move_col] = piece
+        
             
 if __name__ == '__main__':
     random.seed(input('What is seed? '))
