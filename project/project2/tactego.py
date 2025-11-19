@@ -126,21 +126,19 @@ def tactego(pieces_file, length, width):
 
         # if space is empty, piece moves there
         # if space has an enemy piece, initiate combat
-        if "R" not in target or "B" not in target:
+        if "F" in target:
+            board[move_row][move_col] = piece
+            print(f"{current_player} has won the game")
+            game_over = True
+        elif "R" not in target and "B" not in target:
             board[move_row][move_col] = piece
         else:
-            if "F" in target:
+            piece_atk = int(piece[1:])
+            print(piece_atk)
+            piece_def = int(target[1:])
+            print(piece_def)
+            if piece_atk >= piece_def:
                 board[move_row][move_col] = piece
-                print(f"{current_player} has won the game")
-                game_over = True
-            else:
-                piece_atk = int(piece[1:])
-                print(piece_atk)
-                piece_def = int(target[1:])
-                print(piece_def)
-
-                if piece_atk >= piece_def:
-                    board[move_row][move_col] = piece
 
         if current_player == "R":
             current_player = "B"
