@@ -45,11 +45,18 @@ def top_board(width):
         top += f"     {num}"
     print(top)
 
-def valid_move(piece_row, piece_col, dest_row, dest_col):
-    if abs(dest_row - piece_row) <= 1 and abs(dest_col - piece_col) <= 1:
-        return True
+def valid_move(piece_row, piece_col, dest_row, dest_col, board, player):
+    if abs(dest_row - piece_row) > 1 or abs(dest_col - piece_col) > 1:
+        return False
+    
+    target = board[dest_row][dest_col]
+    if target != "  " and target[0] == player:
+        return False
+    
+    return True
 
 def tactego(pieces_file, length, width):
+    
     selecting_file(pieces_file)
     pieces = []
     r_pieces = []
@@ -73,47 +80,72 @@ def tactego(pieces_file, length, width):
     
     game_over = False
     current_player = "R"
+    print(current_player)
 
     while not game_over:
         top_board(width)
         for row in range(len(board)):
             print(f"    {row} " + '    '.join(board[row]))
 
-        piece_p = input("Select Piece to Move by Position >> ")
-        piece_coord = piece_p.split()
+        # selecting a piece
+        legal_piece = False
+        while not legal_piece:
+            piece_p = input("Select Piece to Move by Position >> ")
+            piece_coord = piece_p.split()
+            piece_row = int(piece_coord[0])
+            piece_col = int(piece_coord[1])
+            piece = board[piece_row][piece_col]
 
-        piece_row = int(piece_coord[0])
-        piece_col = int(piece_coord[1])
-        piece = board[piece_row][piece_col]
+            if "F" in piece:
+                print("You must select a starting position with one of your pieces, not a flag.")
+            elif piece == "  " or piece[0] != current_player:
+                print("Invalid piece selected.")
+            else:
+                legal_piece = True
+
         print(piece)
 
-        board[piece_row][piece_col] = "  "
-
+        # checking if the move is allowed
         legal_move = False
-
         while not legal_move:
             piece_move = input("Select Position to move Piece >> ")
             move_coord = piece_move.split()
             move_row = int(move_coord[0])
             move_col = int(move_coord[1])
 
-            if valid_move(piece_row, piece_col, move_row, move_col):
+            if valid_move(piece_row, piece_col, move_row, move_col, board, current_player):
                 legal_move = True
             else:
                 print("Invalid move, try again: must be one space away.")
 
+        # clear space when if it's valid
+        board[piece_row][piece_col] = "  "
+
+        # where the piece wants to go
         target = board[move_row][move_col]
 
-        if target == "  ":
+        # if space is empty, piece moves there
+        # if space has an enemy piece, initiate combat
+        if "R" not in target or "B" not in target:
             board[move_row][move_col] = piece
         else:
-            piece_atk = int(piece[1:])
-            print(piece_atk)
-            piece_def = int(target[1:])
-            print(piece_def)
-
-            if piece_atk >= piece_def:
+            if "F" in target:
                 board[move_row][move_col] = piece
+                print(f"{current_player} has won the game")
+                game_over = True
+            else:
+                piece_atk = int(piece[1:])
+                print(piece_atk)
+                piece_def = int(target[1:])
+                print(piece_def)
+
+                if piece_atk >= piece_def:
+                    board[move_row][move_col] = piece
+
+        if current_player == "R":
+            current_player = "B"
+        else:
+            current_player = "R"
             
 if __name__ == '__main__':
     random.seed(input('What is seed? '))
