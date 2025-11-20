@@ -10,7 +10,7 @@ import random
 
 # this function takes a file, and adds the amount of pieces needed to the pieces list, then returns the list
 def selecting_file(piece_file):
-    pieces=[]
+    pieces = []
     with open(piece_file, 'r') as file:
         for line in file:
             # index 0 is the power level and index 1 is the amount that power level contains
@@ -66,6 +66,30 @@ def valid_move(piece_row, piece_col, dest_row, dest_col, board, player):
     
     return True
 
+def check_win(board):
+    red_flags = False
+    blue_flags = False
+
+    for row in board:
+        for space in row:
+            if "RF" in space:
+                red_flags = True
+            elif "BF" in space:
+                blue_flags = True
+    if not red_flags:
+        top_board(width)
+        for row in range(len(board)):
+            print(f"    {row} " + '    '.join(board[row]))
+        print(f"B has won the game")
+        return True
+    elif not blue_flags:
+        for row in range(len(board)):
+            print(f"    {row} " + '    '.join(board[row]))
+        print(f"R has won the game")
+        return True
+    
+    return False
+
 # main game play loop
 def tactego(pieces_file, length, width):
     # assigns file pieces
@@ -106,8 +130,8 @@ def tactego(pieces_file, length, width):
             piece = board[piece_row][piece_col]
 
             # stops the movement of flags and makes sure player actually moves a piece and it's his team's
-            if "F" in piece or piece == "  " or piece[0] != current_player:
-                print("You must select a starting position with one of your pieces, not a flag.")
+            if "F" in piece or piece == "  " or piece[0] != current_player or "M" in piece:
+                print("You must select a starting position with one of your pieces, not a flag or mine.")
             else:
                 legal_piece = True
 
@@ -137,30 +161,42 @@ def tactego(pieces_file, length, width):
         if "F" in target:
             # prints the final board
             board[move_row][move_col] = piece
-            top_board(width)
-            for row in range(len(board)):
-                print(f"    {row} " + '    '.join(board[row]))
 
-            print(f"{current_player} has won the game")
-            game_over = True
+            if check_win(board):
+                game_over = True
         # if space is empty, piece moves there
         elif "R" not in target and "B" not in target:
             board[move_row][move_col] = piece
         else:
-            # the space has an enemy piece, initiate combat
-            piece_atk = int(piece[1:])
-            piece_def = int(target[1:])
-            if piece_atk >= piece_def:
-                board[move_row][move_col] = piece
-            else:
+            attacker = piece
+            defender = target
+
+            if "S" in attacker and "M" in defender:
+                board[move_row][move_col] = attacker
+            elif "M" in defender:
                 board[piece_row][piece_col] = "  "
+                board[move_row][move_col] = "  "
+            elif "A" in attacker:
+                board[move_row][move_col] = attacker
+            elif "A" in defender or "S" in defender:
+                board[move_row][move_col] = attacker
+            elif "S" in attacker:
+                board[piece_row][piece_col] = "  "
+            else:
+                # the space has an enemy piece, initiate combat
+                piece_atk = int(piece[1:])
+                piece_def = int(target[1:])
+                if piece_atk >= piece_def:
+                    board[move_row][move_col] = attacker
+                else:
+                    board[piece_row][piece_col] = "  "
 
         # swaps turns
         if current_player == "R":
             current_player = "B"
         else:
             current_player = "R"
-            
+
 if __name__ == '__main__':
     random.seed(input('What is seed? '))
     file_name = input('What is the filename for the pieces? ')

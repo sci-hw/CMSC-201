@@ -1,5 +1,5 @@
 def selecting_file(piece_file):
-    pieces=[]
+    pieces = []
     with open(piece_file, 'r') as file:
         for line in file:
             parts = line.split()
