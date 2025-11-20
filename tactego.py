@@ -8,10 +8,12 @@ Description: A version of stratego with a few modifications.
 """
 import random
 
+# this function takes a file, and adds the amount of pieces needed to the pieces list, then returns the list
 def selecting_file(piece_file):
     pieces=[]
     with open(piece_file, 'r') as file:
         for line in file:
+            # index 0 is the power level and index 1 is the amount that power level contains
             parts = line.split()
             power = parts[0]
             amount = parts[1]
@@ -19,6 +21,7 @@ def selecting_file(piece_file):
                 pieces.append(power)
     return pieces
 
+# this funtion creats 2d list based of the length and width provided and saves it to board, then returns board
 def empty_board(length, width):
     board = []
     for row in range(length):
@@ -28,6 +31,7 @@ def empty_board(length, width):
         board.append(current_row)
     return board
 
+# this function adds the pieces to the board
 def populatete_board(red, blue, board):
     index = 0
     for row in range(len(board)):
@@ -43,52 +47,68 @@ def populatete_board(red, blue, board):
                 board[row][col] = f"B{blue[index]}"
                 index += 1
 
+# this function makes the top of the board
 def top_board(width):
     top = " "
     for num in range(width):
         top += f"     {num}"
     print(top)
 
+# this function makes sure the users space they move a piece to is 1 space orthogonal or diagonal
 def valid_move(piece_row, piece_col, dest_row, dest_col, board, player):
+    # checks every space around the origin (piece row and col) if subtracted by chosen destination, if either are greater than one
     if abs(dest_row - piece_row) > 1 or abs(dest_col - piece_col) > 1:
         return False
-    
+    # makes sure you can't move onto your own piece
     target = board[dest_row][dest_col]
     if target != "  " and target[0] == player:
         return False
     
     return True
 
+# main game play loop
 def tactego(pieces_file, length, width):
+    # assigns file pieces
     pieces = selecting_file(pieces_file)
+    # copies the list into red and blue pieces
     r_pieces = []
     b_pieces = []
     r_pieces = list(pieces)
     b_pieces = list(pieces)
+    # shuffles the lists
     random.shuffle(r_pieces)
     random.shuffle(b_pieces)
     
+    # assigns the board and populates it
     board = empty_board(length, width)
     populatete_board(r_pieces, b_pieces, board)
     
+    #checks if the game is over
     game_over = False
+    # whos turn it is
     current_player = "R"
+    # main game loop
     while not game_over:
+        # calls function to print the top of the board
         top_board(width)
+        # displays the rest of the board
         for row in range(len(board)):
             print(f"    {row} " + '    '.join(board[row]))
 
         # selecting a piece
         legal_piece = False
         while not legal_piece:
+            # splits the user's current position input and gets the piece from that board
             piece_p = input("Select Piece to Move by Position >> ")
             piece_coord = piece_p.split()
             piece_row = int(piece_coord[0])
             piece_col = int(piece_coord[1])
             piece = board[piece_row][piece_col]
 
+            # stops the movement of flags
             if "F" in piece:
                 print("You must select a starting position with one of your pieces, not a flag.")
+            # makes sure player actually moves a piece and it's his team's
             elif piece == "  " or piece[0] != current_player:
                 print("Invalid piece selected.")
             else:
@@ -97,11 +117,14 @@ def tactego(pieces_file, length, width):
         # checking if the move is allowed
         legal_move = False
         while not legal_move:
+            # splits the user's target position input
             piece_move = input("Select Position to move Piece >> ")
             move_coord = piece_move.split()
             move_row = int(move_coord[0])
             move_col = int(move_coord[1])
 
+            # uses function to check if the move is allow
+            # if it's legal, the while loop breaks
             if valid_move(piece_row, piece_col, move_row, move_col, board, current_player):
                 legal_move = True
             else:
@@ -113,15 +136,18 @@ def tactego(pieces_file, length, width):
         # where the piece wants to go
         target = board[move_row][move_col]
 
-        # if space is empty, piece moves there
-        # if space has an enemy piece, initiate combat
+        
+        
+        # if the space is the flag, the game ends
         if "F" in target:
             board[move_row][move_col] = piece
             print(f"{current_player} has won the game")
             game_over = True
+        # if space is empty, piece moves there
         elif "R" not in target and "B" not in target:
             board[move_row][move_col] = piece
         else:
+            # the space has an enemy piece, initiate combat
             piece_atk = int(piece[1:])
             print(piece_atk)
             piece_def = int(target[1:])
@@ -131,6 +157,7 @@ def tactego(pieces_file, length, width):
             else:
                 board[piece_row][piece_col] = "  "
 
+        # swaps turns
         if current_player == "R":
             current_player = "B"
         else:
