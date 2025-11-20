@@ -76,16 +76,19 @@ def check_win(board):
                 red_flags = True
             elif "BF" in space:
                 blue_flags = True
+
     if not red_flags:
         top_board(width)
         for row in range(len(board)):
             print(f"    {row} " + '    '.join(board[row]))
-        print(f"B has won the game")
+        print("B has won the game")
         return True
+
     elif not blue_flags:
+        top_board(width)
         for row in range(len(board)):
             print(f"    {row} " + '    '.join(board[row]))
-        print(f"R has won the game")
+        print("R has won the game")
         return True
     
     return False
