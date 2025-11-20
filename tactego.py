@@ -105,12 +105,9 @@ def tactego(pieces_file, length, width):
             piece_col = int(piece_coord[1])
             piece = board[piece_row][piece_col]
 
-            # stops the movement of flags
-            if "F" in piece:
+            # stops the movement of flags and makes sure player actually moves a piece and it's his team's
+            if "F" in piece or piece == "  " or piece[0] != current_player:
                 print("You must select a starting position with one of your pieces, not a flag.")
-            # makes sure player actually moves a piece and it's his team's
-            elif piece == "  " or piece[0] != current_player:
-                print("Invalid piece selected.")
             else:
                 legal_piece = True
 
@@ -136,11 +133,14 @@ def tactego(pieces_file, length, width):
         # where the piece wants to go
         target = board[move_row][move_col]
 
-        
-        
         # if the space is the flag, the game ends
         if "F" in target:
+            # prints the final board
             board[move_row][move_col] = piece
+            top_board(width)
+            for row in range(len(board)):
+                print(f"    {row} " + '    '.join(board[row]))
+
             print(f"{current_player} has won the game")
             game_over = True
         # if space is empty, piece moves there
@@ -149,9 +149,7 @@ def tactego(pieces_file, length, width):
         else:
             # the space has an enemy piece, initiate combat
             piece_atk = int(piece[1:])
-            print(piece_atk)
             piece_def = int(target[1:])
-            print(piece_def)
             if piece_atk >= piece_def:
                 board[move_row][move_col] = piece
             else:
