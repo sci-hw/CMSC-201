@@ -63,9 +63,10 @@ def valid_move(piece_row, piece_col, dest_row, dest_col, board, player):
     target = board[dest_row][dest_col]
     if target != "  " and target[0] == player:
         return False
-    
+
     return True
 
+# this function checks if any team still has remaining flags. once a team loses it's flags, it loses
 def check_win(board):
     red_flags = False
     blue_flags = False
@@ -90,7 +91,7 @@ def check_win(board):
             print(f"    {row} " + '    '.join(board[row]))
         print("R has won the game")
         return True
-    
+
     return False
 
 # main game play loop
@@ -105,11 +106,11 @@ def tactego(pieces_file, length, width):
     # shuffles the lists
     random.shuffle(r_pieces)
     random.shuffle(b_pieces)
-    
+
     # assigns the board and populates it
     board = empty_board(length, width)
     populatete_board(r_pieces, b_pieces, board)
-    
+
     #checks if the game is over
     game_over = False
     # whos turn it is
@@ -160,33 +161,40 @@ def tactego(pieces_file, length, width):
         # where the piece wants to go
         target = board[move_row][move_col]
 
-        # if the space is the flag, the game ends
+        # if the space is the flag, it is captured
         if "F" in target:
-            # prints the final board
             board[move_row][move_col] = piece
 
+            # checks if they are any remaining flags
             if check_win(board):
                 game_over = True
         # if space is empty, piece moves there
         elif "R" not in target and "B" not in target:
             board[move_row][move_col] = piece
         else:
+            # attacker is the current piece being moved
+            # defender is the piece in the spot the attack want's to g to
             attacker = piece
             defender = target
 
+            # sapper wins against mine
             if "S" in attacker and "M" in defender:
                 board[move_row][move_col] = attacker
+            # mine removes itself and whatever touched it
             elif "M" in defender:
                 board[piece_row][piece_col] = "  "
                 board[move_row][move_col] = "  "
+            # assassin wins anything it attacks
             elif "A" in attacker:
                 board[move_row][move_col] = attacker
+            # assassin and sapper both always lose if attacked
             elif "A" in defender or "S" in defender:
                 board[move_row][move_col] = attacker
+            # sapper always loses if it attacks something
             elif "S" in attacker:
                 board[piece_row][piece_col] = "  "
             else:
-                # the space has an enemy piece, initiate combat
+                # for non special pieces
                 piece_atk = int(piece[1:])
                 piece_def = int(target[1:])
                 if piece_atk >= piece_def:
