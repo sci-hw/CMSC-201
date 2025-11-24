@@ -9,6 +9,7 @@ Description: A version of stratego with a few modifications.
 import random
 
 # this function takes a file, and adds the amount of pieces needed to the pieces list, then returns the list
+
 def selecting_file(piece_file):
     pieces = []
     with open(piece_file, 'r') as file:
