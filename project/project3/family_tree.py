@@ -12,10 +12,13 @@ if __name__ == '__main__':
     family = {}
 
     commands = input('')
-    while 'display-people' not in commands:
+    while commands != 'display-people':
         if 'create' in commands:
             name = commands.split()[1]
-            person.append(name)
-            print(f"{name} has been created.")
+            if name in person:
+                print("Name already used")
+            else:
+                person.append(name)
+                print(f"{name} has been created.")
         commands = input('')
     print(person)
