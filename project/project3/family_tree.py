@@ -18,14 +18,14 @@ if __name__ == '__main__':
 
     person = []
     family = {}
-
     commands = input('')
+    
     while commands != 'display-people':
 
         if 'create' in commands:
             name = commands.split()[1]
+            create_new_person(name, person)
 
-        create_new_person(name, person)
         commands = input('')
-        
+
     print(person)
