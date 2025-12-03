@@ -17,7 +17,7 @@ def merge_sort(list):
 
         return merge(left_sorted, right_sorted)
 
-def merge(left_half, right_half,):
+def merge(left_half, right_half):
     result = []
 
 
