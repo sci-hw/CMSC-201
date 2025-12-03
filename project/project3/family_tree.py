@@ -29,9 +29,21 @@ def father(person, dad, people):
     else:
         print("Someone listed is not in the family")
 
-def ancestor(ancestor, person, family):
+def ancestor(ancestor, person):
+    great = "great "
+    generations = 0
+    
+    mother = family[person]["Mother"]
+    father = family[person]["Father"]
 
-def descendant(descendant, person, family):
+    if mother == ancestor or father == ancestor:
+        return result
+    elif father == ancestor:
+        print
+    
+    return ancestor(mother, ancestor), ancestor(father, ancestor)
+
+#def descendant(descendant, person):
 
 def display_people(family):
     for member in family:
@@ -73,5 +85,9 @@ if __name__ == '__main__':
         if 'display-person' in commands:
             name = commands.split()[1]
             display_person(family, name)
+        elif 'is-ancestor' in commands:
+            target = commands.split()[1]
+            check = commands.split()[2]
+            display_person(target, check)
 
         commands = input('>> ')
