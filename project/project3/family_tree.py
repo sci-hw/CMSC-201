@@ -18,7 +18,9 @@ def create_new_person(name, person):
         print("Name already used")
     else:
         person.append(name)
+        family[name] = {}
         print(f"{name} has been created.")
+
 
 if __name__ == '__main__':
 
@@ -34,4 +36,6 @@ if __name__ == '__main__':
             target = commands.split()[1]
             mom = commands.split()[2]
             mother(target, mom, people)
+        print(people)
         commands = input('>> ')
+    print(family)
