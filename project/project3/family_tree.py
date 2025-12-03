@@ -10,12 +10,11 @@ Description:
 def mother(person, mom, people):
     if person in people and mom in people:
         family[person]["mother"] = mom
-
-
-
+    else:
+        print("Someone listed is not in the family")
 
 def create_new_person(name, person):
-    if name in person:
+    if name in people:
         print("Name already used")
     else:
         person.append(name)
@@ -23,14 +22,16 @@ def create_new_person(name, person):
 
 if __name__ == '__main__':
 
-    person = []
+    people = []
     family = {}
-    commands = input('')
+    commands = input('>> ')
 
     while commands != 'display-people':
         if 'create' in commands:
             name = commands.split()[1]
-            create_new_person(name, person)
-        if 'set-mother' in commands:
-            
-        commands = input('')
+            create_new_person(name, people)
+        elif 'set-mother' in commands:
+            target = commands.split()[1]
+            mom = commands.split()[2]
+            mother(target, mom, people)
+        commands = input('>> ')
