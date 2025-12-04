@@ -1,1 +1,3 @@
-print(3 * "hi")
+txt = ">> create Gramps\nGramps has been created.\n>> create Dad\nDad has been created.\n>> create Mom\nMom has been created.\n>> create Sister\nSister has been created.\n>> create Brother\nBrother has been created.\n>> create Cousin\nCousin has been created.\n>> create Aunt\nAunt has been created.\n>> create Grandma\nGrandma has been created.\n>> set-father Mom Gramps\n>> set-mother Mom Grandma\n>> set-father Sister Dad\n>> set-mother Sister Mom\n>> set-father Brother Dad\n>> set-mother Brother Mom\n>> set-mother Cousin Aunt\n>> set-mother Aunt Grandma\n>> set-father Aunt Gramps"
+txtn = txt.split(">> ")
+print(" ".join(txtn))
