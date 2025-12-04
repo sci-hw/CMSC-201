@@ -35,7 +35,7 @@ def is_ancestor(ancestor, person, initial=True):
     mother = family[person]["Mother"]
     father = family[person]["Father"]
 
-    # if they are direct prents
+    # if they are direct prents/base case
     if mother == ancestor:
         if initial:
             print(f"This is {person}'s mother.")
@@ -46,6 +46,7 @@ def is_ancestor(ancestor, person, initial=True):
             print(f"This is {person}'s father.")
         return 1
 
+    # if the ancestor isn't their direct parent, recursively goes back in the family tree
     if mother != "None Listed" and mother in family:
         generation = is_ancestor(ancestor, mother, initial=False)
         if generation:
@@ -75,10 +76,24 @@ def is_ancestor(ancestor, person, initial=True):
 
 def is_descendant(ancestor, person, family, initial=True):
     greats = "great-"
-    child_check = get_children(person, family)
+    
+    mother = family[person]["Mother"]
+    father = family[person]["Father"]
 
-    for child in child_check:
-        if child == ancestor:
+    # if they are direct prents
+    if mother == descendant:
+        if initial:
+            print(f"This is {person}'s mother.")
+        return 1
+
+    if father == descendant:
+        if initial:
+            print(f"This is {person}'s father.")
+        return 1
+
+    if mother != "None Listed" and mother in family:
+        generation = is_descendant(descendant, mother, initial=False)
+        if generation:
             if initial:
                 print(f"This is {person}'s child.")
             return 1
