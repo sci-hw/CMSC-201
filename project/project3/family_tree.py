@@ -77,8 +77,8 @@ def is_ancestor(ancestor, person, initial=True):
 def is_descendant(descendant, person, initial=True):
     greats = "great-"
     
-    mom_children = family[person]["Mother"]
-    dad_children = family[person]["Father"]
+    mother = family[person]["Mother"]
+    father = family[person]["Father"]
 
     if mother == descendant:
         if initial:
