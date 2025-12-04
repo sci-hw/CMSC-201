@@ -111,8 +111,8 @@ def get_children(person, family):
 
 def display_people(family):
     for member in family:
-        print(f'{member}\n    Mother: {family[member]["Mother"]}, Father: {family[member]["Father"]}\n    Children: {", ".join(family[member]["Children"])}')
-
+        tree = print(f'{member}\n    Mother: {family[member]["Mother"]}, Father: {family[member]["Father"]}\n    Children: {", ".join(family[member]["Children"])}')
+    return tree
 def display_person(family, person):
     print(f'{person}\n    Mother: {family[person]["Mother"]}, Father: {family[person]["Father"]}\n    Children: {", ".join(family[person]["Children"])}')
 
@@ -158,5 +158,12 @@ if __name__ == '__main__':
                         if not family[member][relative]:
                             family[member][relative] = "None Listed"
             display_people(family)
+
+        elif 'save' in commands:
+            f = display_people(family)
+            filename = commands.split()[1]
+            with open(filename, "w") as file:
+                for line in f:
+                    file.write(line + "\n")
 
         commands = input('>> ')
