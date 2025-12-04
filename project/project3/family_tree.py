@@ -73,50 +73,41 @@ def is_ancestor(ancestor, person, initial=True):
 
     return False
 
-def is_descendant(descendant, person, initial=True):
+def is_descendant(ancestor, person, family, initial=True):
     greats = "great-"
-    
-    mother = family[person]["Mother"]
-    father = family[person]["Father"]
+    child_check = get_children(person, family)
 
-    # if they are direct prents
-    if mother == descendant:
-        if initial:
-            print(f"This is {person}'s mother.")
-        return 1
+    for child in child_check:
+        if child == ancestor:
+            if initial:
+                print(f"This is {person}'s child.")
+            return 1
 
-    if father == descendant:
-        if initial:
-            print(f"This is {person}'s father.")
-        return 1
+        generation = is_descendant(ancestor, child, family, initial=False)
 
-    if mother != "None Listed" and mother in family:
-        generation = is_descendant(descendant, mother, initial=False)
         if generation:
             if initial:
                 if generation == 1:
-                    print(f"This is {person}'s grandparent.")
+                    label = "child"
+                elif generation == 2:
+                    label = "grandchild"
                 else:
-                    label = (generation - 1) * greats
-                    print(f"This is {person}'s {label}grandparent.")
-            return generation + 1
-        
-    if father != "None Listed" and father in family:
-        generation = is_descendant(descendant, father, initial=False)
-        if generation:
-            if initial:
-                if generation == 1:
-                    print(f"This is {person}'s grandparent.")
-                else:
-                    label = (generation - 1) * greats
-                    print(f"This is {person}'s {label}grandparent.")
+                    label = greats * (generation - 2) + "grandchild"
+
+                print(f"This is {person}'s {label}.")
+
             return generation + 1
 
     if initial:
-        print(f"{descendant} is not {person}'s ancestor")
-
+        print(f"{ancestor} is not {person}'s descendant.")
     return False
 
+def get_children(person, family):
+    kids = []
+    for child in family:
+        if family[child]["Mother"] == person or family[child]["Father"] == person:
+            kids.append(child)
+    return kids
 
 def display_people(family):
     for member in family:
@@ -154,7 +145,7 @@ if __name__ == '__main__':
         elif 'is-descendant' in commands:
             target = commands.split()[1]
             check = commands.split()[2]
-            is_ancestor(target, check)
+            is_descendant(target, check, family)
         
         elif 'display-person' in commands:
             name = commands.split()[1]
