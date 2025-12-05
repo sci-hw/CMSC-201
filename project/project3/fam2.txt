@@ -1,0 +1,10 @@
+ElderJohn|None Listed|None Listed|Anna
+ElderMary|None Listed|None Listed|Anna
+Anna|Mom|ElderJohn|Liam/Emma
+Chris|None Listed|None Listed|Jake
+Lena|None Listed|None Listed|Jake
+Jake|Brother|Lena|Mia/Noah
+Liam|Anna|None Listed|
+Emma|Anna|None Listed|
+Mia|Jake|None Listed|
+Noah|Jake|None Listed|
