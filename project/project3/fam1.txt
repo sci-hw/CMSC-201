@@ -1,0 +1,10 @@
+Gramps|None Listed|None Listed|Mom
+Grandma|None Listed|None Listed|Mom
+Dad|None Listed|None Listed|Sister/Brother
+Mom|Grandma|Gramps|Sister/Brother/Anna
+Sister|Mom|Dad|Niece1/Nephew1
+Brother|Mom|Dad|Niece2/Nephew2/Jake
+Niece1|Sister|None Listed|
+Nephew1|Sister|None Listed|
+Niece2|Brother|None Listed|
+Nephew2|Brother|None Listed|
